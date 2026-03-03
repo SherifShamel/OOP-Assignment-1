@@ -10,60 +10,109 @@ namespace OOP_Assignment_1.classes
 {
     internal class Ticket
     {
-        public string MovieName;
-        public TicketType Type;
-        public SeatLocation Seat;
-        private double Price;
+        //public string MovieName;
+        //public TicketType Type;
+        //public SeatLocation Seat;
+        //private double Price;
         private double total;
+        static int ticketCounter = 0;
 
 
-        public Ticket(string _movieName, TicketType _ticketType, SeatLocation _seatLocation, double _price)
+        public int TicketId { get; init; }
+
+        public Ticket()
         {
-            MovieName = _movieName;
-            Type = _ticketType;
-            Seat = _seatLocation;
-            Price = _price;
+            ticketCounter++;
+            TicketId = ticketCounter;
+
         }
-
-        public Ticket(string _movieName)
+        public string MovieName
         {
-            MovieName = _movieName;
-            Type = TicketType.Standard;
-            Seat = new SeatLocation() { Row = 'A', Id = 1 };
-            Price = 50;
-        }
-
-        public double CalcTotal(double taxPercent)
-        {
-            total = Price + (Price * taxPercent / 100);
-            return total;
-        }
-        
-        public double ApplyDiscount(double discountAmount)
-        {
-            if (discountAmount > 0 && discountAmount <= Price)
+            get { return MovieName; }
+            set
             {
-                Price -= discountAmount;
-                discountAmount = 0;
-                return (double)Price;
+                if (MovieName == null || MovieName == "")
+                    Console.WriteLine("Movie name cannot be null or empty");
+                return;
+
             }
-            else
+        }
+        public Type Type { get; set; }
+        public SeatLocation Seat { get; set; }
+        public double Price
+        {
+            get { return Price; }
+            set
             {
-                Console.WriteLine("Invalid Discount amount");
-                return (double)Price;
+                if (Price < 0)
+                    Console.WriteLine("Price cannot be negative");
+                return;
             }
         }
 
-        public void PrintTicket()
+        public double PriceAfterTax
         {
-            Console.WriteLine("==== Ticket Info ====");
-            Console.WriteLine($"Movie => {MovieName}");
-            Console.WriteLine($"Type => {Type}");
-            Console.WriteLine($"Seat => {Seat}");
-            Console.WriteLine($"Price => {Price}");
-            Console.WriteLine($"Total (14% Tax) => {total}");
-
+            get
+            {
+                return Price + (Price * 14 / 100);
+            }
         }
+
+        public int GetTotalTicketsSold()
+        {
+            return ticketCounter;
+        }
+
+        #region Old Code
+        //public Ticket(string _movieName, TicketType _ticketType, SeatLocation _seatLocation, double _price)
+        //{
+        //    MovieName = _movieName;
+        //    Type = _ticketType;
+        //    Seat = _seatLocation;
+        //    Price = _price;
+        //}
+
+        //public Ticket(string _movieName)
+        //{
+        //    MovieName = _movieName;
+        //    Type = TicketType.Standard;
+        //    Seat = new SeatLocation() { Row = 'A', Id = 1 };
+        //    Price = 50;
+        //}
+
+        //public double CalcTotal(double taxPercent)
+        //{
+        //    total = Price + (Price * taxPercent / 100);
+        //    return total;
+        //}
+
+        //public double ApplyDiscount(double discountAmount)
+        //{
+        //    if (discountAmount > 0 && discountAmount <= Price)
+        //    {
+        //        Price -= discountAmount;
+        //        discountAmount = 0;
+        //        return (double)Price;
+        //    }
+        //    else
+        //    {
+        //        Console.WriteLine("Invalid Discount amount");
+        //        return (double)Price;
+        //    }
+        //}
+
+        //public void PrintTicket()
+        //{
+        //    Console.WriteLine("==== Ticket Info ====");
+        //    Console.WriteLine($"Movie => {MovieName}");
+        //    Console.WriteLine($"Type => {Type}");
+        //    Console.WriteLine($"Seat => {Seat}");
+        //    Console.WriteLine($"Price => {Price}");
+        //    Console.WriteLine($"Total (14% Tax) => {total}");
+
+        //}
+
+        #endregion
+
     }
-
 }

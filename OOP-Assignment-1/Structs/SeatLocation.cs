@@ -10,13 +10,15 @@ namespace OOP_Assignment_1.Structs
 {
     internal struct SeatLocation
     {
-        public char Row;
-        public int Id;
-        string location;
+        private char Row;
+        private int Id;
+        public string location;
         //private SeatLocation seatLocation;
         public SeatLocation(char _row, int _id)
         {
-            location= $"{_row}{_id}";
+            Row = _row;
+            Id = _id;
+            location = $"{_row}{_id}";
         }
     }
 }
